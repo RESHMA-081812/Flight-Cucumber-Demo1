@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Cucumber" time="0.395" tests="11" skipped="0" failures="0" errors="0">
+<testcase classname="Book Flight Tickets" name="Validate login and signup visibility" time="0.076">
+<system-out><![CDATA[
+Given the website is available..............................................passed
+Given the user is on the homepage...........................................passed
+Then the login option should be visible.....................................passed
+And the signup option should be visible.....................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Book Flight Tickets" name="User searches for available flights" time="0.122">
+<system-out><![CDATA[
+Given the website is available..............................................passed
+Given the user is on the flight search page.................................passed
+When the user enters source "Bengaluru" and destination "Delhi".............passed
+And the user selects travel date "2026-03-10"...............................passed
+And the user clicks on the search button....................................passed
+Then a list of available flights should be displayed........................passed
+]]></system-out>
+</testcase>
+<testcase classname="Book Flight Tickets" name="User proceeds to payment (logical flow)" time="0.126">
+<system-out><![CDATA[
+Given the website is available..............................................passed
+Given the user is logged in with username "validUser" and password "validPass".passed
+And the user has searched flights from "Bengaluru" to "Delhi" on "2026-03-10".passed
+When the user selects the first available flight............................passed
+Then the user should reach the payment step.................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Book Flight Tickets" name="New user gets 1 month free trial" time="0.085">
+<system-out><![CDATA[
+Given the website is available..............................................passed
+Given a new user "reshma" with email "reshma@example.com"...................passed
+When the user navigates to the signup section...............................passed
+Then the user should see an offer for a 1-month free trial..................passed
+]]></system-out>
+</testcase>
+<testcase classname="Book Flight Tickets" name="User navigates to flight search section" time="0.083">
+<system-out><![CDATA[
+Given the website is available..............................................passed
+Given the user is logged in with username "validUser" and password "validPass".passed
+When the user clicks on the "Search Flights" option.........................passed
+Then the flight search page should be displayed.............................passed
+]]></system-out>
+</testcase>
+<testcase classname="Book Flight Tickets" name="After the booking, user signs out" time="0.076">
+<system-out><![CDATA[
+Given the website is available..............................................passed
+Given the user is currently logged in.......................................passed
+When the user clicks the signout option.....................................passed
+Then the user should be logged out and redirected to the homepage...........passed
+]]></system-out>
+</testcase>
+<testcase classname="Book Flight Tickets" name="Unsuccessful login shows error message" time="0.11">
+<system-out><![CDATA[
+Given the website is available..............................................passed
+Given an existing user "validUser" with password "validPass"................passed
+When the user logs into the website with username "badUser" and password "badPass".passed
+Then an error message should be displayed...................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Book Flight Tickets" name="Successful login displays welcome message" time="0.109">
+<system-out><![CDATA[
+Given the website is available..............................................passed
+Given an existing user "validUser" with password "validPass"................passed
+When the user logs into the website with username "validUser" and password "validPass".passed
+Then a welcome message should be displayed..................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Book Flight Tickets" name="Users successful payment status" time="0.11">
+<system-out><![CDATA[
+Given the website is available..............................................passed
+Given a booking exists for the logged-in user...............................passed
+When the user completes payment successfully................................passed
+Then the payment status should be successful................................passed
+And a confirmation message should be shown to the user......................passed
+And booking details should be visible.......................................passed
+And the user can choose to sign out.........................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Book Flight Tickets" name="Visit the correct website" time="0.083">
+<system-out><![CDATA[
+Given the website is available..............................................passed
+When the user opens the flight booking website..............................passed
+Then the user should be on the correct homepage.............................passed
+]]></system-out>
+</testcase>
+<testcase classname="Book Flight Tickets" name="User cancels the tickets (wrong details case)" time="0.005">
+<system-out><![CDATA[
+Given the website is available..............................................passed
+Given the user has a booking................................................passed
+And the user realizes the details are incorrect for source "Delhi" destination "Delhi" and date "2025-01-01".passed
+When the user cancels the booking...........................................passed
+Then the booking should be cancelled........................................passed
+]]></system-out>
+</testcase>
+</testsuite>
